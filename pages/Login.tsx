@@ -12,6 +12,12 @@ export const Login: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const navigate = useNavigate();
 
+  const handleBypass = () => {
+    // set a dummy token for bypassing auth (for dev/testing)
+    localStorage.setItem('token', 'dummy-token');
+    navigate('/');
+  };
+
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
@@ -87,6 +93,12 @@ export const Login: React.FC = () => {
             </Button>
           </div>
         </form>
+      </div>
+      {/* Bypass button - fixed at bottom-right */}
+      <div className="fixed bottom-4 right-4 z-50">
+        <Button type="button" variant="secondary" onClick={handleBypass}>
+          Bypass
+        </Button>
       </div>
     </div>
   );
